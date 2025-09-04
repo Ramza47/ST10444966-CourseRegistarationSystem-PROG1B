@@ -20,7 +20,7 @@ public class ST10444936CourseRegistrationSystem {
     
     public static Person capturePerson(Scanner input) {
         // Declaration
-        String firstName, lastName, gender, courseName;
+        String firstName, lastName, gender;
         int studentID;
         
         System.out.println("Capture Student details");
@@ -38,10 +38,7 @@ public class ST10444936CourseRegistrationSystem {
         System.out.println("Enter student ID: ");
         studentID = Integer.parseInt(input.nextLine());
         
-        System.out.println("Enter course: ");
-        courseName = input.nextLine();
-        
-        return new Person(firstName, lastName, gender, studentID, courseName);
+        return new Person(firstName, lastName, gender, studentID);
         
     }
     
@@ -198,7 +195,7 @@ public class ST10444936CourseRegistrationSystem {
             }
             
             
-            System.out.println("Please select from one of the follwoing registration menu");
+            System.out.println("Please select from one of the following registration menu");
             System.out.println("1. Add  Student");
             System.out.println("2. Search student");
             System.out.println("3. Register Student to Course");
