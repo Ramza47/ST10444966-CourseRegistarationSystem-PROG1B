@@ -6,7 +6,7 @@ public class Person {
     
     // Declaration
     
-    private String firstName, lastName, gender;
+    private String firstName, lastName, gender, courseName;
     private int studentID;
     
     // Constructior
@@ -16,6 +16,7 @@ public class Person {
         this.lastName = lastName;
         this.gender = gender;
         this.studentID = studentID;
+        this.courseName = courseName;
     }
     
     // Getters 
@@ -34,6 +35,10 @@ public class Person {
 
     public int getStudentID() {
         return studentID;
+    }
+    
+    public String getCourseName(){
+        return courseName;
     }
 
     
@@ -55,5 +60,8 @@ public class Person {
         this.studentID = studentID;
     }
     
+    public void setCourseName(String courseName) {
+        this.courseName = courseName;
+    }
     
 }
