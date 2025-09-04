@@ -213,4 +213,5 @@ public class ST10444936CourseRegistrationSystem {
 
 
 // Reference List
+// w3Schools - https://www.w3schools.com/java/java_arraylist.asp
 // The Independent Institute of Education (IIE), 2025. JAVA Programming. The Independent Institute of Eucation. Available at: https://mystudies.iie.edu.za/d2l/le/lessons/40478/topics/3601382 [Accessed 29 August 2025].
