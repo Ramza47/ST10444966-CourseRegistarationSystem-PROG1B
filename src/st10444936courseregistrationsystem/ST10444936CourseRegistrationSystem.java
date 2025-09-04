@@ -5,138 +5,109 @@ import java.util.Scanner;
 
 public class ST10444936CourseRegistrationSystem {
     
-    // Declaration
+        // Data storage
     private ArrayList<Student> students;
     private ArrayList<Course> courses;
-    
-    // Constructor
+
     public ST10444936CourseRegistrationSystem() {
         students = new ArrayList<>();
         courses = new ArrayList<>();
     }
-    
-    // Method to capture user input
-    // This method is from the lecture
-    
-    public static Person capturePerson(Scanner input) {
-        // Declaration
-        String firstName, lastName, gender;
-        int studentID;
-        
+
+    // Capture new student details
+    public static Student captureStudent(Scanner input) {
         System.out.println("Capture Student details");
         System.out.println("==================================");
-        
-        System.out.println("Enter student first name: ");
-        firstName =  input.nextLine();
-        
-        System.out.println("Enter student lastName: ");
-        lastName  = input.nextLine();
-        
-        System.out.println("Enter student gender type: ");
-        gender = input.nextLine();
-        
-        System.out.println("Enter student ID: ");
-        studentID = Integer.parseInt(input.nextLine());
-        
-        return new Person(firstName, lastName, gender, studentID);
-        
+
+        System.out.print("Enter student first name: ");
+        String firstName = input.nextLine();
+
+        System.out.print("Enter student last name: ");
+        String lastName = input.nextLine();
+
+        System.out.print("Enter student gender: ");
+        String gender = input.nextLine();
+
+        int studentID;
+        while (true) {
+            System.out.print("Enter student ID: ");
+            try {
+                studentID = Integer.parseInt(input.nextLine());
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid ID, please enter a number.");
+            }
+        }
+
+        return new Student(firstName, lastName, gender, studentID);
     }
-    
+
     public void addStudent(Student s) {
         students.add(s);
     }
-    
+
     public Student findStudentById(int studentID) {
-       for(Student s :  students) {
-           if (s.getStudentID() == (studentID)) {
-               return s;
-           }
-       }
-       return null;
-   }
-    
-    // Method is from the lecture
-    // Search student Method
-    public static void searchPerson(ArrayList<Person> myPerson, Scanner input) {
-        System.out.println("Enter student ID to search: ");
-        int studentID = Integer.parseInt(input.nextLine());
-        
-        System.out.println("--------------------------");
-        boolean found = false;
-        
-        for(Person register : myPerson) {
-            if (register.getStudentID() == studentID) {
-                System.out.println("Student ID: " + register.getStudentID());
-                System.out.println("Student fistName: " + register.getFirstName());
-                System.out.println("Student lastName: " + register.getLastName());
-                System.out.println("Student gender: " + register.getGender());
-                found = true;
-                break;
+        for (Student s : students) {
+            if (s.getStudentID() == studentID) {
+                return s;
             }
         }
-        if (!found) {
-            System.out.println("NO student data could be found");
-        }
-        
+        return null;
     }
-    
-    
-    // Delete Method
-    
-    public static void deleteStudent(ArrayList<Person> myPerson, Scanner input) {
-        
-        int studentID;
-        System.out.println("Enter student ID to delete: ");
-        studentID = Integer.parseInt(input.nextLine());
 
-       Person toDelete = null;
-        for (Person register : myPerson) {
-            if (register.getStudentID() == studentID) {
-                toDelete = register;
-                break;
-            }
+    public void searchStudent(Scanner input) {
+        System.out.print("Enter student ID to search: ");
+        int studentID = Integer.parseInt(input.nextLine());
+
+        Student s = findStudentById(studentID);
+        if (s != null) {
+            System.out.println("Student ID: " + s.getStudentID());
+            System.out.println("Student firstName: " + s.getFirstName());
+            System.out.println("Student lastName: " + s.getLastName());
+            System.out.println("Student gender: " + s.getGender());
+        } else {
+            System.out.println("No student data could be found.");
         }
+    }
 
-        if (toDelete == null) {
+    public void deleteStudent(Scanner input) {
+        System.out.print("Enter student ID to delete: ");
+        int studentID = Integer.parseInt(input.nextLine());
+
+        Student s = findStudentById(studentID);
+        if (s == null) {
             System.out.println("Student ID not found.");
             return;
         }
 
-        System.out.println("Are you sure you wwant to delete " + studentID + " from the system? Yes (y) to delete: ");
+        System.out.print("Are you sure you want to delete " + studentID + " from the system? (y to confirm): ");
         String confirm = input.nextLine();
-
         if (confirm.equalsIgnoreCase("y")) {
-            myPerson.remove(toDelete);         
+            students.remove(s);
             System.out.println("Student with ID: " + studentID + " was deleted!");
-            
         } else {
             System.out.println("Student deletion cancelled.");
         }
-        
     }
-    
-    
 
-   public void addStudent(String firstName, String lastName, String gender, int studentID) {
-       students.add(new Student(firstName, lastName, gender, studentID));
-   }
-    
-   public void addCourse(String code, String firstName) {
-       courses.add(new Course(code, firstName));
-   }
-   
-   
-    
-   public Course findCourseByCode(String code) {
-       for (Course c : courses) {
-           if (c.getCourseCode().equals(code)) {
-               return c;
-           }
-       }
-       return null;
-   }
-   
-   public void registerStudentToCourse(Scanner input) {
+    public void addStudent(String firstName, String lastName, String gender, int studentID) {
+        students.add(new Student(firstName, lastName, gender, studentID));
+    }
+
+    public void addCourse(String code, String courseName) {
+        courses.add(new Course(code, courseName));
+    }
+
+    public Course findCourseByCode(String code) {
+        for (Course c : courses) {
+            if (c.getCourseCode().equals(code)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    public void registerStudentToCourse(Scanner input) {
         System.out.print("Enter student ID: ");
         int studentID = Integer.parseInt(input.nextLine());
         System.out.print("Enter course code: ");
@@ -152,8 +123,8 @@ public class ST10444936CourseRegistrationSystem {
             System.out.println("Student or Course not found.");
         }
     }
-    
-   public void generateReport() {
+
+    public void generateReport() {
         System.out.println("\n==== Course Registration Report =====");
         int counter = 1;
         for (Student s : students) {
@@ -210,19 +181,16 @@ public class ST10444936CourseRegistrationSystem {
 
             switch (choice) {
                 case 1:
-                      Person p = capturePerson(input);
-                // Converts Person to Student and add
-                Student s = new Student(p.getFirstName(), p.getLastName(), p.getGender(), p.getStudentID());
-                system.addStudent(s);
+                      system.addStudent(captureStudent(input));
                     break;
                 case 2:
-                   searchPerson(myPerson, input);
+                   system.searchStudent(input);
                     break;
                 case 3:
                     system.registerStudentToCourse(input);
                     break;
                 case 4:
-                    deleteStudent(myPerson, input);
+                    system.deleteStudent(input);
                     break;
                 case 5:
                     system.generateReport();

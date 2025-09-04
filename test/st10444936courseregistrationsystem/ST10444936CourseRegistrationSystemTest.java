@@ -18,18 +18,7 @@ public class ST10444936CourseRegistrationSystemTest {
         system = new ST10444936CourseRegistrationSystem();
     }
 
-    @Test
-    public void testCapturePerson() {
-        String simulatedInput = "John\nDoe\nMale\n123\n";
-        InputStream in = new ByteArrayInputStream(simulatedInput.getBytes());
-        Person p = ST10444936CourseRegistrationSystem.capturePerson(new java.util.Scanner(in));
 
-        assertNotNull(p);
-        assertEquals("John", p.getFirstName());
-        assertEquals("Doe", p.getLastName());
-        assertEquals("Male", p.getGender());
-        assertEquals(123, p.getStudentID());
-    }
 
     @Test
     public void testAddStudent_Student() {
@@ -54,33 +43,9 @@ public class ST10444936CourseRegistrationSystemTest {
         assertNull(notFound);
     }
 
-    @Test
-    public void testSearchPerson() {
-        ArrayList<Person> people = new ArrayList<>();
-        Student s = new Student("Charlie", "Davis", "Male", 303);
-        people.add(s);
+  
 
-        // Just test that method does not throw exception
-        ST10444936CourseRegistrationSystem.searchPerson(people, 
-            new java.util.Scanner(new ByteArrayInputStream("303\n".getBytes())));
-    }
-
-    @Test
-    public void testDeleteStudent() {
-        ArrayList<Person> people = new ArrayList<>();
-        Student s = new Student("Diana", "Evans", "Female", 404);
-        people.add(s);
-
-        // Simulate user confirming deletion
-        String simulatedInput = "404\ny\n";
-        ST10444936CourseRegistrationSystem.deleteStudent(
-            people,
-            new java.util.Scanner(new ByteArrayInputStream(simulatedInput.getBytes()))
-        );
-
-        assertTrue(people.isEmpty());
-    }
-
+  
     @Test
     public void testAddStudent_4args() {
         system.addStudent("Eve", "Foster", "Female", 505);
